@@ -135,7 +135,7 @@ for optionally customizing compositions via _overrides_.
         </a>
       </th>
       <td align='center'>
-        <code><sub>0.21.1</sub></code>
+        <code><sub>0.21.2</sub></code>
       </td>
       <td align='center'>
         :heavy_check_mark:
@@ -167,7 +167,7 @@ for optionally customizing compositions via _overrides_.
         </a>
       </th>
       <td align='center'>
-        <code><sub>0.21.1</sub></code>
+        <code><sub>0.21.2</sub></code>
       </td>
       <td align='center'>
         :heavy_check_mark:
@@ -237,7 +237,7 @@ for optionally customizing compositions via _overrides_.
         </a>
       </th>
       <td align='center'>
-        <code><sub>v5.9.0</sub></code>
+        <code><sub>v5.10.0</sub></code>
       </td>
       <td align='center'>
         :heavy_check_mark:
@@ -365,7 +365,7 @@ for optionally customizing compositions via _overrides_.
         </a>
       </th>
       <td align='center'>
-        <code><sub>28.3.0-r...s</sub></code>
+        <code><sub>28.4.0-r...s</sub></code>
       </td>
       <td align='center'>
         :heavy_check_mark:
@@ -397,7 +397,7 @@ for optionally customizing compositions via _overrides_.
         </a>
       </th>
       <td align='center'>
-        <code><sub>2026.11.0</sub></code>
+        <code><sub>2026.11.2</sub></code>
       </td>
       <td align='center'>
         :heavy_check_mark:
@@ -619,9 +619,9 @@ for optionally customizing compositions via _overrides_.
         </a>
       </th>
       <td align='center'>
-        <code><sub>3.1.0.4875</sub></code>
+        <code><sub>3.1.6.5079</sub></code>
         <br>
-        <code><sub>6.4.4.10685</sub></code>
+        <code><sub>7.0.3.10918</sub></code>
         <br>
         <code><sub>4.0.20.3014</sub></code>
       </td>
@@ -659,7 +659,7 @@ for optionally customizing compositions via _overrides_.
         </a>
       </th>
       <td align='center'>
-        <code><sub>2.1.2-alpine</sub></code>
+        <code><sub>2.1.4-alpine</sub></code>
       </td>
       <td align='center'>
         :heavy_check_mark:
@@ -715,13 +715,13 @@ for optionally customizing compositions via _overrides_.
         <br>
         <code><sub>9.1.3-...</sub></code>
         <br>
-        <code><sub>20261014...32</sub></code>
+        <code><sub>20261109...09</sub></code>
         <br>
-        <code><sub>20261014...32</sub></code>
+        <code><sub>20261109...09</sub></code>
         <br>
-        <code><sub>35.0.2</sub></code>
+        <code><sub>35.0.3</sub></code>
         <br>
-        <code><sub>35.0.2</sub></code>
+        <code><sub>35.0.3</sub></code>
       </td>
       <td align='center'>
         :heavy_check_mark:
@@ -773,7 +773,7 @@ for optionally customizing compositions via _overrides_.
         </a>
       </th>
       <td align='center'>
-        <code><sub>v2.37.2</sub></code>
+        <code><sub>v2.38.1</sub></code>
       </td>
       <td align='center'>
         :heavy_check_mark:
@@ -843,7 +843,7 @@ for optionally customizing compositions via _overrides_.
       <td align='center'>
         <code><sub>2.1.20</sub></code>
         <br>
-        <code><sub>2026.10.0</sub></code>
+        <code><sub>2026.11.0</sub></code>
       </td>
       <td align='center'>
         :heavy_check_mark:
@@ -947,7 +947,7 @@ for optionally customizing compositions via _overrides_.
       <td align='center'>
         <code><sub>18.6...ne</sub></code>
         <br>
-        <code><sub>4.4.0</sub></code>
+        <code><sub>4.5.0</sub></code>
         <br>
       </td>
       <td align='center'>
@@ -1020,7 +1020,7 @@ for optionally customizing compositions via _overrides_.
         </a>
       </th>
       <td align='center'>
-        <code><sub>3.7.17</sub></code>
+        <code><sub>3.7.19</sub></code>
       </td>
       <td align='center'>
         :heavy_check_mark:
@@ -1058,7 +1058,7 @@ for optionally customizing compositions via _overrides_.
       <td align='center'>
         <code><sub>8.2.5</sub></code>
         <br>
-        <code><sub>10.6.106</sub></code>
+        <code><sub>10.6.109</sub></code>
       </td>
       <td align='center'>
         :heavy_check_mark:
