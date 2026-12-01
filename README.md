@@ -256,7 +256,7 @@ for optionally customizing compositions via _overrides_.
       <th>
         <a href='https://github.com/SaswatPadhi/dl-ui'>DL-UI</a>
         <br>
-        <sub>:80/</sub>
+        <sub>:4432/dl-ui/</sub>
         <hr>
         <a href='https://github.com/padhi-homelab/services/actions?query=workflow%3A%22Docker+Compose+Test+%28DL-UI%29%22'><img src='https://img.shields.io/github/actions/workflow/status/padhi-homelab/services/compose-test_dlui.yml?branch=master&logo=github&logoWidth=24&style=flat-square&label=tests'></img></a>
       </th>
