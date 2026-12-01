@@ -1,4 +1,4 @@
 services:
   wg:
     ports:
-    - ${WIREGUARD_PROXY_PORT:?}:5432 # SOCKS proxy
+    - ${SERVER_LAN_BINDING_IP:?}:${WIREGUARD_PROXY_PORT:?}:5432 # SOCKS proxy

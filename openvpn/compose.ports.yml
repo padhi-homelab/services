@@ -1,4 +1,4 @@
 services:
   vpn:
     ports:
-    - ${OPENVPN_PROXY_PORT:?}:5432 # SOCKS proxy on all interfaces
+    - ${SERVER_LAN_BINDING_IP:?}:${OPENVPN_PROXY_PORT:?}:5432 # SOCKS proxy
