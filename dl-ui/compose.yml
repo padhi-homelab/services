@@ -22,6 +22,7 @@ services:
       DLUI_PASSWORD: "~change-me~"
       DOCKER_UID: ${USER_ID:?}
       DOCKER_GID: ${GROUP_ID:?}
+      TZ: "${TZ:?}"
 
     extra_hosts:
     - host.docker.internal:host-gateway
