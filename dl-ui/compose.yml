@@ -20,6 +20,8 @@ services:
 
     environment:
       DLUI_BASE_PATH: "/${DLUI_BASE_PATH:?}"
+      DOCKER_UID: ${USER_ID:?}
+      DOCKER_GID: ${GROUP_ID:?}
 
     extra_hosts:
     - host.docker.internal:host-gateway
