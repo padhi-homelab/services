@@ -269,7 +269,7 @@ for optionally customizing compositions via _overrides_.
         </a>
       </th>
       <td align='center'>
-        <code><sub>v1.0.0</sub></code>
+        <code><sub>v1.2</sub></code>
       </td>
       <td align='center'>
         :heavy_check_mark:
@@ -429,7 +429,7 @@ for optionally customizing compositions via _overrides_.
         </a>
       </th>
       <td align='center'>
-        <code><sub>2026.11.2</sub></code>
+        <code><sub>2026.11.3</sub></code>
       </td>
       <td align='center'>
         :heavy_check_mark:
