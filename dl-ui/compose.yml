@@ -1,0 +1,25 @@
+networks:
+  traefik-net:
+    external: true
+
+services:
+  dlui:
+    hostname: dlui
+    image: padhi/dl-ui:${DLUI_VERSION:?}
+    restart: unless-stopped
+
+    security_opt:
+    - no-new-privileges=true
+    user: "${USER_ID:?}:${GROUP_ID:?}"
+
+    networks:
+    - traefik-net
+    volumes:
+    - ./data/dlui/config:/config:rw
+    - ./data/dlui/downloads:/downloads:rw
+
+    environment:
+      DLUI_BASE_PATH: "/${DLUI_BASE_PATH:?}"
+
+    extra_hosts:
+    - host.docker.internal:host-gateway

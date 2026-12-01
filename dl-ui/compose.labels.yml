@@ -1,0 +1,8 @@
+services:
+  beszel:
+    labels:
+    - "traefik.enable=true"
+    - "traefik.http.services.${DLUI_TRAEFIK_NAMESPACE:?}.loadBalancer.server.port=8080"
+    #
+    - "traefik.http.routers.${DLUI_TRAEFIK_NAMESPACE:?}.rule=Host(`${SERVER_LAN_FQDN:?}`) && PathPrefix(`/${DLUI_BASE_PATH:?}`)"
+    - "traefik.http.routers.${DLUI_TRAEFIK_NAMESPACE:?}.entryPoints=lan-https-service"

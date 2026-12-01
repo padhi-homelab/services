@@ -254,6 +254,38 @@ for optionally customizing compositions via _overrides_.
     </tr>
     <tr>
       <th>
+        <a href='https://github.com/SaswatPadhi/dl-ui'>DL-UI</a>
+        <br>
+        <sub>:80/</sub>
+        <hr>
+        <a href='https://github.com/padhi-homelab/services/actions?query=workflow%3A%22Docker+Compose+Test+%28DL-UI%29%22'><img src='https://img.shields.io/github/actions/workflow/status/padhi-homelab/services/compose-test_dlui.yml?branch=master&logo=github&logoWidth=24&style=flat-square&label=tests'></img></a>
+      </th>
+      <th>
+        A
+      </th>
+      <th align='right'>
+        <a href='https://hub.docker.com/r/padhi/dl-ui/'>
+          <sub>dlui</sub>
+        </a>
+      </th>
+      <td align='center'>
+        <code><sub>v1.0.0</sub></code>
+      </td>
+      <td align='center'>
+        :heavy_check_mark:
+      </td>
+      <td align='center'>
+        :heavy_check_mark:
+      </td>
+      <td align='center'>
+        :heavy_multiplication_x:
+      </td>
+      <td align='center'>
+        :heavy_multiplication_x:
+      </td>
+    </tr>
+    <tr>
+      <th>
         <a href='https://docs.docker.com/engine/security/protect-access/'>docker_sock</a>
         <br>
         <sub>:44432/docker_sock/</sub>
@@ -301,7 +333,7 @@ for optionally customizing compositions via _overrides_.
         </a>
       </th>
       <td align='center'>
-        <code><sub>2026.10.2</sub></code>
+        <code><sub>2026.11.1</sub></code>
       </td>
       <td align='center'>
         :heavy_check_mark:
@@ -333,7 +365,7 @@ for optionally customizing compositions via _overrides_.
         </a>
       </th>
       <td align='center'>
-        <code><sub>0.18.2</sub></code>
+        <code><sub>0.18.3</sub></code>
       </td>
       <td align='center'>
         :heavy_check_mark:
@@ -483,13 +515,13 @@ for optionally customizing compositions via _overrides_.
         </a>
       </th>
       <td align='center'>
-        <code><sub>9.1.3-...</sub></code>
+        <code><sub>9.2.1-...</sub></code>
         <br>
         <code><sub>v0.10.0</sub></code>
         <br>
-        <code><sub>v3.3.6</sub></code>
+        <code><sub>v3.4.2</sub></code>
         <br>
-        <code><sub>v3.3.6</sub></code>
+        <code><sub>v3.4.2</sub></code>
       </td>
       <td align='center'>
         :heavy_check_mark:
@@ -713,7 +745,7 @@ for optionally customizing compositions via _overrides_.
       <td align='center'>
         <code><sub>12.3.3</sub></code>
         <br>
-        <code><sub>9.1.3-...</sub></code>
+        <code><sub>9.2.1-...</sub></code>
         <br>
         <code><sub>20261109...09</sub></code>
         <br>
@@ -773,7 +805,7 @@ for optionally customizing compositions via _overrides_.
         </a>
       </th>
       <td align='center'>
-        <code><sub>v2.38.1</sub></code>
+        <code><sub>v2.38.3</sub></code>
       </td>
       <td align='center'>
         :heavy_check_mark:
@@ -841,7 +873,7 @@ for optionally customizing compositions via _overrides_.
         </a>
       </th>
       <td align='center'>
-        <code><sub>2.1.20</sub></code>
+        <code><sub>2.1.21</sub></code>
         <br>
         <code><sub>2026.11.0</sub></code>
       </td>
@@ -1020,7 +1052,7 @@ for optionally customizing compositions via _overrides_.
         </a>
       </th>
       <td align='center'>
-        <code><sub>3.7.19</sub></code>
+        <code><sub>3.8.0</sub></code>
       </td>
       <td align='center'>
         :heavy_check_mark:
