@@ -77,7 +77,7 @@ __create_external_networks () {
   done
 
   for ext_net in $( printf "%s\n" "${EXTERNAL_NETWORKS[@]}" | sort -u ) ; do
-    "$SCRIPTS_DIR/create-network.sh" "$ext_net" || return 1
+    SUDO="$SUDO" RUNNER="$DOCKER" "$SCRIPTS_DIR/create-network.sh" "$ext_net" || return 1
   done
 }
 
