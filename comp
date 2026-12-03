@@ -489,7 +489,7 @@ validate_and_set_fragment () {
 }
 
 OPTIND=1
-while getopts ':FGORd:g:h:l:p:' OPTION ; do
+while getopts ':SFGORd:g:h:l:p:' OPTION ; do
   case "$OPTION" in
     S ) SUDO="sudo" ;;
 
