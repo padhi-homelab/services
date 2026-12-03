@@ -7,27 +7,27 @@ source "$SELF_DIR/colors.sh"
 
 NAME=$1
 
-RUNNER_CMD="${RUNNER_CMD:-}"
-DOCKER_CMD="docker"
-PODMAN_CMD="podman"
+RUNNER="${RUNNER:-}"
+DOCKER="docker"
+PODMAN="podman"
 
-if [ -z "$RUNNER_CMD" ] ; then
-  if command $DOCKER_CMD version &> /dev/null ; then
-    RUNNER_CMD="${DOCKER_CMD}"
-  elif command $PODMAN_CMD version &> /dev/null ; then
-    RUNNER_CMD="${PODMAN_CMD}"
+if [ -z "$RUNNER" ] ; then
+  if command $DOCKER version &> /dev/null ; then
+    RUNNER="${DOCKER}"
+  elif command $PODMAN version &> /dev/null ; then
+    RUNNER="${PODMAN}"
   else
-    echo "Failed to locate: \`$DOCKER_CMD\` or \`$PODMAN_CMD\`!"
+    echo "Failed to locate: \`$DOCKER\` or \`$PODMAN\`!"
     exit 1
   fi
 fi
 
 NETWORK_FLAGS=''
-if [ "${RUNNER_CMD}" = "${DOCKER_CMD}" ] ; then
+if [ "${RUNNER}" = "${DOCKER}" ] ; then
   NETWORK_FLAGS="--attachable"
 fi
 
-if ! $RUNNER_CMD network inspect $NAME &> /dev/null; then
-  echo -n "[~] Creating external $RUNNER_CMD network '${_bold_}$NAME${_normal_}': "
-  $RUNNER_CMD network create $NETWORK_FLAGS $NAME
+if ! $RUNNER network inspect $NAME &> /dev/null; then
+  echo -n "[~] Creating external $RUNNER network '${_bold_}$NAME${_normal_}': "
+  $RUNNER network create $NETWORK_FLAGS $NAME
 fi

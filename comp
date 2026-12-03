@@ -14,7 +14,7 @@ COMP_SELF_CALL_DEPTH="${COMP_SELF_CALL_DEPTH:-0}"
 
 DOCKER=docker
 DOCKER_COMPOSE="$LIB_DIR/compose"
-SUDO=""
+SUDO="${COMP_USE_SUDO_DOCKER:-}"
 
 YQ="$LIB_DIR/yq"
 
@@ -522,10 +522,12 @@ if ! $SUDO $DOCKER version &> /dev/null ; then
   fi
 fi
 
-[ -x "$DOCKER_COMPOSE" ] || "$SCRIPTS_DIR/install-compose.sh" "$LIB_DIR/compose" \
+[ -x "$DOCKER_COMPOSE" ] \
+  || SUDO="$SUDO" RUNNER="$DOCKER" "$SCRIPTS_DIR/install-compose.sh" "$LIB_DIR/compose" \
   || { __error 'Failed to locate or download: `'"$DOCKER"'-compose`!' ; exit $EXIT_CODE_DEP_FAILURE ; }
 
-[ -x "$YQ" ] || "$SCRIPTS_DIR/install-yq.sh" "$LIB_DIR/yq" \
+[ -x "$YQ" ] \
+  || "$SCRIPTS_DIR/install-yq.sh" "$LIB_DIR/yq" \
   || { __error 'Failed to locate or download: `yq`!' ; exit $EXIT_CODE_DEP_FAILURE ; }
 
 # # # # # # # # # # # # # # # # # # #      MAIN FUNCTION      # # # # # # # # # # # # # # # # # # #

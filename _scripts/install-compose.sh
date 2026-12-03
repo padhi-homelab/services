@@ -6,28 +6,29 @@ set -Eumo pipefail
 [ "$(uname)" = 'Linux' ] || exit 1
 
 OUTPUT="$1"
-RUNNER_CMD="${RUNNER_CMD:-}"
+RUNNER="${RUNNER:-}"
+SUDO="${SUDO:-}"
 
-DOCKER_CMD="docker"
+DOCKER="docker"
 DOCKER_COMPOSE_VERSION=5.8.1
 
-PODMAN_CMD="podman"
+PODMAN="podman"
 PODMAN_COMPOSE_VERSION=1.6.0
 
-if [ -z "$RUNNER_CMD" ] ; then
-  if command $DOCKER_CMD version &> /dev/null ; then
-    RUNNER_CMD="${DOCKER_CMD}"
-  elif command $PODMAN_CMD version &> /dev/null ; then
-    RUNNER_CMD="${PODMAN_CMD}"
+if [ -z "$RUNNER" ] ; then
+  if command $SUDO $DOCKER version &> /dev/null ; then
+    RUNNER="${DOCKER}"
+  elif command $SUDO $PODMAN version &> /dev/null ; then
+    RUNNER="${PODMAN}"
   else
-    echo "Failed to locate: \`$DOCKER_CMD\` or \`$PODMAN_CMD\`!"
+    echo "Failed to locate: \`$DOCKER\` or \`$PODMAN\`!"
     exit 1
   fi
 fi
 
-if [ "${RUNNER_CMD}" = "${DOCKER_CMD}" ] ; then
+if [ "${RUNNER}" = "${DOCKER}" ] ; then
   URL="https://github.com/docker/compose/releases/download/v${DOCKER_COMPOSE_VERSION}/docker-compose-linux-$(uname -m)"
-elif [ "${RUNNER_CMD}" = "${PODMAN_CMD}" ] ; then
+elif [ "${RUNNER}" = "${PODMAN}" ] ; then
   URL="https://raw.githubusercontent.com/containers/podman-compose/v${PODMAN_COMPOSE_VERSION}/podman_compose.py"
 fi
 
