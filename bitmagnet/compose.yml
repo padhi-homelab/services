@@ -29,6 +29,7 @@ services:
 
     command: worker run --all
 
+    shm_size: 1g
     security_opt:
     - no-new-privileges=true
     # FIXME: Run as non-root user

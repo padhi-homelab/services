@@ -12,9 +12,11 @@ source "$SCRIPTS_DIR/colors.sh"
 COMP_SELF_CALL_REASON="${COMP_SELF_CALL_REASON:-}"
 COMP_SELF_CALL_DEPTH="${COMP_SELF_CALL_DEPTH:-0}"
 
-DOCKER_CMD=docker
-DOCKER_COMPOSE_CMD="$LIB_DIR/compose"
-YQ_CMD="$LIB_DIR/yq"
+DOCKER=docker
+DOCKER_COMPOSE="$LIB_DIR/compose"
+SUDO=""
+
+YQ="$LIB_DIR/yq"
 
 EXIT_CODE_GENERIC_ERROR=1
 
@@ -68,7 +70,7 @@ __create_external_networks () {
   local query='.networks | with_entries(select(.value.external == true)) | keys | .[]'
   local EXTERNAL_NETWORKS=( )
   for yml in "${_CUR_COMPOSE_FILES_[@]}" "${_CUR_COMPOSE_OVERRIDE_FILES_[@]}" ; do
-    for ext_net in $( "$YQ_CMD" -M "$query" "$yml" ) ; do
+    for ext_net in $( "$YQ" -M "$query" "$yml" ) ; do
       # NOTE: `echo ... | xargs` to get rid of quotes around network name during extraction via `yq`.
       EXTERNAL_NETWORKS+=( $(echo "$ext_net" | xargs) )
     done
@@ -89,7 +91,7 @@ __recurse () {
     # NOTE: Use `--skip-related` to avoid potential circular dependency:
     #       comp --[ pre_req ]--> target_comp --[ related ]--> comp
     __CALL_SELF__ "$reason" "$verb" --fail-fast --skip-related "$target_comp" || return 1
-  done < <( "$YQ_CMD" "${_CUR_YQ_META_QUERY_PFX_} .$reason | .[]" meta.yml 2>/dev/null )
+  done < <( "$YQ" "${_CUR_YQ_META_QUERY_PFX_} .$reason | .[]" meta.yml 2>/dev/null )
 }
 
 __error () {
@@ -153,7 +155,7 @@ __grab_ps () {
   [ "$proj" = "$_CUR_COMP_" ] || __warning "Guessing project name to be $proj"
 
   # FIXME: `podman` doesn't print health status!
-  local _ps_res="$( $DOCKER_CMD ps \
+  local _ps_res="$( $SUDO $DOCKER ps \
     --format '{{.Label "com.docker.compose.service"}}\t{{.Status}}' \
     --filter label=com.docker.compose.project="$proj" \
   )"
@@ -185,7 +187,7 @@ __read_fragment () {
   local OVERRIDE_FRAGMENT=""
 
   if [ -z "${!FRAGMENT}" ] && [ "$FLAG_SKIP_OVERRIDES" != yes ]; then
-    OVERRIDE_FRAGMENT="$( "$YQ_CMD" ".fragments.${1^^} // \"\"" meta.override.yml 2>/dev/null )"
+    OVERRIDE_FRAGMENT="$( "$YQ" ".fragments.${1^^} // \"\"" meta.override.yml 2>/dev/null )"
     if [ -n "$OVERRIDE_FRAGMENT" ] ; then
       validate_and_set_fragment "$OVERRIDE_FRAGMENT" "$1" override || return 1
     fi
@@ -210,9 +212,9 @@ run_compose_with_files () {
     all__CUR_COMPOSE_FILES_+=(-f "$cf")
   done
   if [ "$mode" = up ] ; then
-    $DOCKER_COMPOSE_CMD "${all__CUR_COMPOSE_FILES_[@]}" up -d || return 1
+    $SUDO $DOCKER_COMPOSE "${all__CUR_COMPOSE_FILES_[@]}" up -d || return 1
   elif [ "$mode" = config ] ; then
-    $DOCKER_COMPOSE_CMD "${all__CUR_COMPOSE_FILES_[@]}" config --quiet || return 1
+    $SUDO $DOCKER_COMPOSE "${all__CUR_COMPOSE_FILES_[@]}" config --quiet || return 1
   fi
 }
 
@@ -246,14 +248,14 @@ __show_message () {
     _RESET_FONT_="${_normal_}" \
     _THIS_COMPOSITION_="${_bold_}${_CUR_COMP_}${_normal_}" \
       bash -c "set -aeu ; source .env ; echo \"$msg\""
-  done < <( "$YQ_CMD" "${_CUR_YQ_META_QUERY_PFX_} .messages.$stage | .[]" meta.yml 2>/dev/null )
+  done < <( "$YQ" "${_CUR_YQ_META_QUERY_PFX_} .messages.$stage | .[]" meta.yml 2>/dev/null )
 }
 
 __verify_volumes () {
   local query='.services.[] | with_entries(select(.key == "volumes")) | .[] | .[] as $v | $v'
   local mounted_volumes=( )
   for yml in "${_CUR_COMPOSE_FILES_[@]}" "${_CUR_COMPOSE_OVERRIDE_FILES_[@]}" ; do
-    for vol in $( "$YQ_CMD" -M "$query" "$yml" ) ; do
+    for vol in $( "$YQ" -M "$query" "$yml" ) ; do
       case $vol in
         ./* | /* ) mounted_volumes+=( "$vol" ) ;;
                * ) ;;
@@ -290,16 +292,16 @@ do_validate () {
   local err=
   if [[ "$_CUR_COMP_" =~ ^_ ]] ; then
     if [ -n "$non_failing" ] ; then
-      __warning "$DOCKER_COMPOSE_CMD drops leading '_' from project name."
+      __warning "$DOCKER_COMPOSE drops leading '_' from project name."
     else
-      __error "$DOCKER_COMPOSE_CMD drops leading '_' from project name." ; err=1
+      __error "$DOCKER_COMPOSE drops leading '_' from project name." ; err=1
     fi
   fi
   if echo "$_CUR_COMP_" | grep -q '\.' ; then
     if [ -n "$non_failing" ] ; then
-      __warning "$DOCKER_COMPOSE_CMD drops all '.' from project name."
+      __warning "$DOCKER_COMPOSE drops all '.' from project name."
     else
-      __error "$DOCKER_COMPOSE_CMD drops all '.' from project name." ; err=1
+      __error "$DOCKER_COMPOSE drops all '.' from project name." ; err=1
     fi
   fi
   if [ -z "$non_failing" ] ; then
@@ -309,8 +311,8 @@ do_validate () {
   [ -z "$err" ] || return 1
 
   [ -n "$non_failing" ] || printf '[~] Validating service:'
-  for svc in $("$YQ_CMD" -M '.services | keys | .[]' compose.yml) ; do
-    local attrs=( $("$YQ_CMD" -M ".services.\"$svc\" | keys | .[]" compose.yml) )
+  for svc in $("$YQ" -M '.services | keys | .[]' compose.yml) ; do
+    local attrs=( $("$YQ" -M ".services.\"$svc\" | keys | .[]" compose.yml) )
     [ -n "$non_failing" ] || echo -n " $svc"
     for bad_attr in devices labels logging ports ; do
       if printf '%s\0' "${attrs[@]}" | grep -Fxqz -- $bad_attr ; then
@@ -339,7 +341,7 @@ do_clean () {
 }
 
 do_down () {
-  $DOCKER_COMPOSE_CMD down
+  $SUDO $DOCKER_COMPOSE down
 }
 
 do_overrides () {
@@ -359,13 +361,13 @@ do_overrides () {
 }
 
 do_pull () {
-  $DOCKER_COMPOSE_CMD pull
+  $SUDO $DOCKER_COMPOSE pull
 }
 
 do_status () {
   __grab_ps __ps_before_status
   printf '[?] Querying service:'
-  for svc in $( "$YQ_CMD" -M '.services | keys | .[]' compose.yml ) ; do
+  for svc in $( "$YQ" -M '.services | keys | .[]' compose.yml ) ; do
     ( echo -n " $svc" ; echo "$__ps_before_status" | grep "$svc" | grep -q "(healthy)" ) \
       || { echo ; __error "Unhealthy service: ${_fg_red_}$svc${_normal_}" ; return 1 ; }
   done
@@ -453,6 +455,8 @@ shift
 for opt in "$@" ; do
   shift
   case "$opt" in
+    --sudo-docker )     set -- "$@" "-S" ;;
+
     --fail-fast )       set -- "$@" "-F" ;;
     --skip-generate )   set -- "$@" "-G" ;;
     --skip-overrides )  set -- "$@" "-O" ;;
@@ -487,6 +491,8 @@ validate_and_set_fragment () {
 OPTIND=1
 while getopts ':FGORd:g:h:l:p:' OPTION ; do
   case "$OPTION" in
+    S ) SUDO="sudo" ;;
+
     F ) FLAG_FAIL_FAST=yes ;;
     G ) FLAG_SKIP_GENERATE=yes ;;
     O ) FLAG_SKIP_OVERRIDES=yes ;;
@@ -508,18 +514,18 @@ shift $((OPTIND -1))
 # # # # # # # # # # # # # # # # # # #       DEPENDENCIES      # # # # # # # # # # # # # # # # # # #
 # FIXME: Improve `podman` support and make it default.
 
-if ! $DOCKER_CMD version &> /dev/null ; then
-  if ! podman version &> /dev/null ; then
+if ! $SUDO $DOCKER version &> /dev/null ; then
+  if ! $SUDO podman version &> /dev/null ; then
     __error 'Failed to locate: `docker` or `podman`!' ; exit $EXIT_CODE_DEP_FAILURE
   else
-    DOCKER_CMD=podman
+    DOCKER=podman
   fi
 fi
 
-[ -x "$DOCKER_COMPOSE_CMD" ] || "$SCRIPTS_DIR/install-compose.sh" "$LIB_DIR/compose" \
-  || { __error 'Failed to locate or download: `'"$DOCKER_CMD"'-compose`!' ; exit $EXIT_CODE_DEP_FAILURE ; }
+[ -x "$DOCKER_COMPOSE" ] || "$SCRIPTS_DIR/install-compose.sh" "$LIB_DIR/compose" \
+  || { __error 'Failed to locate or download: `'"$DOCKER"'-compose`!' ; exit $EXIT_CODE_DEP_FAILURE ; }
 
-[ -x "$YQ_CMD" ] || "$SCRIPTS_DIR/install-yq.sh" "$LIB_DIR/yq" \
+[ -x "$YQ" ] || "$SCRIPTS_DIR/install-yq.sh" "$LIB_DIR/yq" \
   || { __error 'Failed to locate or download: `yq`!' ; exit $EXIT_CODE_DEP_FAILURE ; }
 
 # # # # # # # # # # # # # # # # # # #      MAIN FUNCTION      # # # # # # # # # # # # # # # # # # #
