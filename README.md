@@ -237,7 +237,7 @@ for optionally customizing compositions via _overrides_.
         </a>
       </th>
       <td align='center'>
-        <code><sub>v5.10.0</sub></code>
+        <code><sub>v5.11.0</sub></code>
       </td>
       <td align='center'>
         :heavy_check_mark:
@@ -333,7 +333,7 @@ for optionally customizing compositions via _overrides_.
         </a>
       </th>
       <td align='center'>
-        <code><sub>2026.11.1</sub></code>
+        <code><sub>2026.11.3</sub></code>
       </td>
       <td align='center'>
         :heavy_check_mark:
@@ -365,7 +365,7 @@ for optionally customizing compositions via _overrides_.
         </a>
       </th>
       <td align='center'>
-        <code><sub>0.18.3</sub></code>
+        <code><sub>0.18.4</sub></code>
       </td>
       <td align='center'>
         :heavy_check_mark:
@@ -429,7 +429,7 @@ for optionally customizing compositions via _overrides_.
         </a>
       </th>
       <td align='center'>
-        <code><sub>2026.11.3</sub></code>
+        <code><sub>2026.12.2</sub></code>
       </td>
       <td align='center'>
         :heavy_check_mark:
@@ -515,7 +515,7 @@ for optionally customizing compositions via _overrides_.
         </a>
       </th>
       <td align='center'>
-        <code><sub>9.2.1-...</sub></code>
+        <code><sub>9.2.2-...</sub></code>
         <br>
         <code><sub>v0.10.0</sub></code>
         <br>
@@ -577,7 +577,7 @@ for optionally customizing compositions via _overrides_.
       <td align='center'>
         <code><sub>v3.5.2</sub></code>
         <br>
-        <code><sub>0.24.2644</sub></code>
+        <code><sub>0.25.143</sub></code>
       </td>
       <td align='center'>
         :heavy_check_mark:
@@ -745,15 +745,15 @@ for optionally customizing compositions via _overrides_.
       <td align='center'>
         <code><sub>12.3.3</sub></code>
         <br>
-        <code><sub>9.2.1-...</sub></code>
+        <code><sub>9.2.2-...</sub></code>
         <br>
         <code><sub>20261109...09</sub></code>
         <br>
         <code><sub>20261109...09</sub></code>
         <br>
-        <code><sub>35.0.3</sub></code>
+        <code><sub>35.0.4</sub></code>
         <br>
-        <code><sub>35.0.3</sub></code>
+        <code><sub>35.0.4</sub></code>
       </td>
       <td align='center'>
         :heavy_check_mark:
@@ -805,7 +805,7 @@ for optionally customizing compositions via _overrides_.
         </a>
       </th>
       <td align='center'>
-        <code><sub>v2.38.3</sub></code>
+        <code><sub>v2.38.4</sub></code>
       </td>
       <td align='center'>
         :heavy_check_mark:
@@ -909,7 +909,7 @@ for optionally customizing compositions via _overrides_.
         </a>
       </th>
       <td align='center'>
-        <code><sub>5.3.0</sub></code>
+        <code><sub>5.3.1</sub></code>
       </td>
       <td align='center'>
         :heavy_check_mark:
@@ -941,7 +941,7 @@ for optionally customizing compositions via _overrides_.
         </a>
       </th>
       <td align='center'>
-        <code><sub>git.97...f0</sub></code>
+        <code><sub>git.a5...cf</sub></code>
       </td>
       <td align='center'>
         :heavy_check_mark:
@@ -1158,7 +1158,7 @@ for optionally customizing compositions via _overrides_.
         </a>
       </th>
       <td align='center'>
-        <code><sub>2.14.3</sub></code>
+        <code><sub>2.14.4</sub></code>
       </td>
       <td align='center'>
         :heavy_check_mark:
