@@ -52,7 +52,7 @@ services:
 
   ml:
     hostname: ml
-    image: ghcr.io/immich-app/immich-machine-learning:${IMMICH_VERSION:?}-openvino
+    image: ghcr.io/immich-app/immich-machine-learning:${IMMICH_ML_VERSION:-${IMMICH_VERSION:-release}}-openvino
     restart: unless-stopped
 
     security_opt:

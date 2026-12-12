@@ -519,7 +519,7 @@ for optionally customizing compositions via _overrides_.
         <br>
         <code><sub>v0.10.0</sub></code>
         <br>
-        <code><sub>v3.4.2</sub></code>
+        <code><sub>v3.4.1</sub></code>
         <br>
         <code><sub>v3.4.2</sub></code>
       </td>
