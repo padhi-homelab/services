@@ -261,21 +261,27 @@ for optionally customizing compositions via _overrides_.
         <a href='https://github.com/padhi-homelab/services/actions?query=workflow%3A%22Docker+Compose+Test+%28DL-UI%29%22'><img src='https://img.shields.io/github/actions/workflow/status/padhi-homelab/services/compose-test_dlui.yml?branch=master&logo=github&logoWidth=24&style=flat-square&label=tests'></img></a>
       </th>
       <th>
-        A
+        A <br> A
       </th>
       <th align='right'>
         <a href='https://hub.docker.com/r/padhi/dl-ui/'>
           <sub>dlui</sub>
         </a>
+        <a href='https://hub.docker.com/r/padhi/dl-ui-browser/'>
+          <sub>browser</sub>
+        </a>
       </th>
       <td align='center'>
-        <code><sub>v1.2</sub></code>
+        <code><sub>v3.8</sub></code>
+        <code><sub>v3.8_162...2</sub></code>
       </td>
       <td align='center'>
         :heavy_check_mark:
       </td>
       <td align='center'>
         :heavy_check_mark:
+        <br>
+        :heavy_multiplication_x:
       </td>
       <td align='center'>
         :heavy_multiplication_x:

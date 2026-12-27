@@ -2,6 +2,9 @@ networks:
   traefik-net:
     external: true
 
+volumes:
+  browser:
+
 services:
   dlui:
     hostname: dlui
@@ -16,6 +19,7 @@ services:
     volumes:
     - ./data/dlui/config:/config:rw
     - ./data/dlui/downloads:/downloads:rw
+    - browser:/run/dl-ui-browser
 
     environment:
       DLUI_BASE_PATH: "/${DLUI_BASE_PATH:?}"
@@ -26,3 +30,24 @@ services:
 
     extra_hosts:
     - host.docker.internal:host-gateway
+
+  browser:
+    hostname: browser
+    image: padhi/dl-ui-browser:${DLUI_BROWSER_VERSION:?}
+    restart: unless-stopped
+
+    cap_drop:
+    - ALL
+    security_opt:
+    - no-new-privileges=true
+    read_only: true
+
+    pids_limit: 2048
+    mem_limit: 2048m
+
+    network_mode: none
+    volumes:
+    - browser:/run/dl-ui-browser:ro
+    tmpfs:
+    - /tmp:noexec,nosuid,nodev,mode=1777,size=16m
+    - /runs:noexec,nosuid,nodev,mode=1777,size=2g
