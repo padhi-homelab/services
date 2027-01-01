@@ -272,8 +272,8 @@ for optionally customizing compositions via _overrides_.
         </a>
       </th>
       <td align='center'>
-        <code><sub>v3.8</sub></code>
-        <code><sub>v3.8_162...2</sub></code>
+        <code><sub>v4.0</sub></code>
+        <code><sub>v4.0_162...2</sub></code>
       </td>
       <td align='center'>
         :heavy_check_mark:

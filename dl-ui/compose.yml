@@ -10,6 +10,7 @@ services:
     hostname: dlui
     image: padhi/dl-ui:${DLUI_VERSION:?}
     restart: unless-stopped
+    stop_grace_period: 30s
 
     security_opt:
     - no-new-privileges=true
@@ -17,6 +18,7 @@ services:
     networks:
     - traefik-net
     volumes:
+    - ./data/dlui/cache:/cache:rw
     - ./data/dlui/config:/config:rw
     - ./data/dlui/downloads:/downloads:rw
     - browser:/run/dl-ui-browser
