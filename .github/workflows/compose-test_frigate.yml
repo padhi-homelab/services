@@ -26,6 +26,7 @@ jobs:
         name: "Service: Setup"
         run: |
           cp .github/workflows/config/meta.override.yml "${TARGET_SERVICE}/"
+          cp .github/workflows/config/meta.override.yml "traefik/"
       -
         name: "Service: Start"
         run: |

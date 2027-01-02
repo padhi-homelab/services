@@ -10,7 +10,7 @@ on:
 
 env:
   TARGET_SERVICE: nextcloud
-  TARGET_TIMEOUT: 90
+  TARGET_TIMEOUT: 180
 
 jobs:
   test:

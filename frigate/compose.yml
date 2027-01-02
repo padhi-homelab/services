@@ -22,7 +22,9 @@ services:
     - /etc/localtime:/etc/localtime:ro
     - ./data/frigate/config:/config:rw
     - ./data/frigate/media/frigate:/media/frigate:rw
-
+    tmpfs:
+    - /tmp/cache:noexec,nosuid,nodev,mode=1777,size=1g
+    
     environment:
       TZ: ${TZ:?}
 

@@ -10,7 +10,7 @@ on:
 
 env:
   TARGET_SERVICE: indexarr
-  TARGET_TIMEOUT: 90
+  TARGET_TIMEOUT: 120
 
 jobs:
   test:

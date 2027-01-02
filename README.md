@@ -254,7 +254,7 @@ for optionally customizing compositions via _overrides_.
     </tr>
     <tr>
       <th>
-        <a href='https://github.com/SaswatPadhi/dl-ui'>DL-UI</a>
+        <a href='https://github.com/SaswatPadhi/dl-ui'>dl-ui</a>
         <br>
         <sub>:4432/dl-ui/</sub>
         <hr>
